@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<title>Task Manager</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container-fluid">
+<span class="navbar-brand">📊 Project Task Manager</span>
+
+<!-- ✅ LOGOUT BUTTON -->
+<button class="btn btn-danger" onclick="logout()">Logout</button>
+
+</div>
+</nav>
+
+<div class="container mt-4">
+
+<!-- FORM -->
+<div class="card p-4 shadow">
+<div class="row g-3">
+
+<div class="col-md-2">
+<input type="text" id="title" class="form-control" placeholder="Title" required>
+</div>
+
+<div class="col-md-2">
+<input type="text" id="description" class="form-control" placeholder="Description" required>
+</div>
+
+<div class="col-md-2">
+<input type="text" id="assignedTo" class="form-control" placeholder="Assigned To" required>
+</div>
+
+
+
+<!-- ❌ REMOVED USER ID FIELD -->
+
+<div class="col-md-2">
+  <input type="date" id="creationDate" class="form-control" required>
+</div>
+
+<div class="col-md-2">
+<input type="date" id="deadline" class="form-control" required>
+</div>
+
+
+
+<div class="col-md-2" >
+<select id="status" class="form-select">
+<option value="PENDING">Pending</option>
+<option value="IN_PROGRESS">In Progress</option>
+<option value="COMPLETED">Completed</option>
+</select>
+</div>
+
+<div class="col-12 text-center">
+<button type="button" class="btn btn-primary px-5" onclick="addTask()">Add Task</button>
+</div>
+
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="row text-center mt-4 mb-4">
+<div class="col-md-4">
+<div class="card bg-primary text-white p-3">
+<h5>Total</h5>
+<h2 id="totalTasks">0</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card bg-warning p-3">
+<h5>Pending</h5>
+<h2 id="pendingTasks">0</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card bg-success text-white p-3">
+<h5>Completed</h5>
+<h2 id="completedTasks">0</h2>
+</div>
+</div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="card analytics-card mt-4 p-4">
+<h4 class="text-center mb-4">📊 Analytics</h4>
+<div class="row text-center">
+
+<div class="col-md-3"><h6>Pending %</h6><h3 id="pendingPercent">0%</h3></div>
+<div class="col-md-3"><h6>Progress %</h6><h3 id="progressPercent">0%</h3></div>
+<div class="col-md-3"><h6>Completed %</h6><h3 id="completedPercent">0%</h3></div>
+<div class="col-md-3"><h6>Overdue</h6><h3 id="overdueTasks">0</h3></div>
+
+</div>
+</div>
+
+<!-- BOARD -->
+<h3 class="text-center text-white mt-5">📌 Task Board</h3>
+
+<div class="row mt-4">
+
+<div class="col-md-4">
+<div class="kanban-column">
+<h5>To Do</h5>
+<div id="pendingTasksList" class="kanban-list"></div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="kanban-column">
+<h5>In Progress</h5>
+<div id="progressTasksList" class="kanban-list"></div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="kanban-column">
+<h5>Done</h5>
+<div id="completedTasksList" class="kanban-list"></div>
+</div>
+</div>
+
+</div>
+
+<!-- EXTRA SECTION -->
+<div class="row mt-5">
+
+<div class="col-md-6">
+<div class="card p-4 shadow activity-card">
+<h4>🕒 Activity Timeline</h4>
+<ul id="activityLog" class="activity-list"></ul>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card p-4 shadow summary-card">
+<h4>⚡ Quick Insights</h4>
+
+<p>📌 Most Tasks Assigned To: <b id="topUser">-</b></p>
+<p>⏳ Nearest Deadline: <b id="nearestDeadline">-</b></p>
+<p>🔥 Completion Rate: <b id="completionRate">0%</b></p>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
